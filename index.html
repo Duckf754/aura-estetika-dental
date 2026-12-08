@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA ESTETIKA & DENTAL | Klinik Perawatan Estetika & Kesehatan Gigi</title>
+    <meta name="description" content="AURA ESTETIKA & DENTAL menyediakan layanan perawatan estetika kulit dan kesehatan gigi dengan pendekatan profesional, higienis, nyaman, dan berorientasi pada kebutuhan pasien.">
+    <meta name="keywords" content="klinik estetika, klinik gigi, dental care, facial treatment, scaling gigi, konsultasi kulit, aura estetika dental">
+    <meta name="author" content="AURA ESTETIKA & DENTAL">
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Warna & Tipografi Khusus Brand -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#F4F6F4',
+                            100: '#E5EAE5',
+                            200: '#CBD5CB',
+                            300: '#A5B6A6',
+                            400: '#7D937F',
+                            500: '#5C745E', // Primary Sage Green
+                            600: '#495D4B',
+                            700: '#3B4B3D',
+                            800: '#313D33',
+                            900: '#29332A',
+                        },
+                        cream: {
+                            50: '#FCFBF9',  // Off-white dasar
+                            100: '#F7F4EF', // Warm cream utama
+                            200: '#EFEAE1', // Soft beige pendukung
+                            300: '#E2D9C8',
+                        },
+                        gold: {
+                            muted: '#B59E7A',
+                            dark: '#96805E',
+                        },
+                        charcoal: {
+                            900: '#1F2421',
+                            700: '#3D4440',
+                            500: '#646E68',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styling halus untuk kenyamanan membaca & interaksi */
+        body {
+            background-color: #FCFBF9;
+            color: #1F2421;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Custom scrollbar lembut */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F4EF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5CB;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7D937F;
+        }
+
+        /* Transisi lembut untuk tab dan modal */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-charcoal-900 selection:bg-sage-200 selection:text-sage-900">
+
+    <!-- =====================================================================
+         DATA KONFIGURASI KLINIK (MUDAH DIEDIT)
+         Ubah informasi di bawah ini sesuai data resmi klinik Anda.
+         ===================================================================== -->
+    <script>
+        const CLINIC_CONFIG = {
+            name: "AURA ESTETIKA & DENTAL",
+            // Ganti dengan nomor WhatsApp klinik yang aktif (format: 62812xxxxxxxx)
+            whatsappNumber: "6280000000000", 
+            whatsappDisplay: "+62 800-0000-0000 (Nomor Placeholder Klinik)",
+            address: "[Alamat Lengkap Klinik — Contoh: Jl. Kesehatan No. 12, Kota Anda]",
+            operationalHours: [
+                { day: "Senin – Jumat", time: "09.00 – 20.00 WIB" },
+                { day: "Sabtu", time: "09.00 – 17.00 WIB" },
+                { day: "Minggu & Hari Libur", time: "Dengan Perjanjian" }
+            ],
+            socials: {
+                instagram: "@auraestetikadental",
+                tiktok: "@auraestetikadental",
+                email: "info@auraestetikadental.id"
+            },
+
+            // DATA LAYANAN PERAWATAN (Estetika & Dental)
+            services: [
+                // Kategori: Estetika
+                {
+                    id: "est-1",
+                    category: "estetika",
+                    name: "Skin Consultation",
+                    description: "Sesi evaluasi kondisi kulit secara menyeluruh bersama tenaga medis untuk memahami tipe kulit, keluhan spesifik, serta menyusun rencana perawatan yang tepat dan aman.",
+                    duration: "30 Menit",
+                    price: "Mulai Rp [Harga Placeholder]",
+                    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "est-2",
+                    category: "estetika",
+                    name: "Facial Treatment",
+                    description: "Pembersihan wajah mendalam dengan tahapan lembut untuk mengangkat kotoran, sel kulit mati, dan menjaga kelembapan alami kulit dalam suasana ruangan yang tenang.",
+                    duration: "60 – 75 Menit",
+                    price: "Mulai Rp [Harga Placeholder]",
+                    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "est-3",
+                    category: "estetika",
+                    name: "Basic Skincare Treatment",
+                    description: "Perawatan dasar untuk menutrisi lapisan kulit, menenangkan kulit sensitif, dan membantu mempertahankan keseimbangan skin barrier harian.",
+                    duration: "45 – 60 Menit",
+                    price: "Mulai Rp [Harga Placeholder]",
+                    image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "est-4",
+                    category: "estetika",
+                    name: "Perawatan Kulit Sesuai Kebutuhan Pasien",
+                    description: "Pendekatan perawatan personal yang disesuaikan berdasarkan hasil pemeriksaan kondisi kulit individu, meliputi hidrasi, perawatan tekstur kulit, maupun pemeliharaan rutin.",
+                    duration: "Menyesuaikan Prosedur",
+                    price: "Berdasarkan Konsultasi",
+                    image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80"
+                },
+
+                // Kategori: Dental
+                {
+                    id: "den-1",
+                    category: "dental",
+                    name: "Konsultasi & Pemeriksaan Gigi",
+                    description: "Pemeriksaan menyeluruh kondisi gigi, gusi, dan jaringan rongga mulut untuk deteksi dini serta perencanaan tindakan perawatan yang terukur.",
+                    duration: "30 Menit",
+                    price: "Mulai Rp [Harga Placeholder]",
+                    image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "den-2",
+                    category: "dental",
+                    name: "Scaling (Pembersihan Karang Gigi)",
+                    description: "Prosedur pembersihan karang gigi dan plak yang menumpuk di permukaan gigi maupun garis gusi menggunakan alat ultrasonik steril guna menjaga kesehatan jaringan penyangga gigi.",
+                    duration: "45 – 60 Menit",
+                    price: "Mulai Rp [Harga Placeholder]",
+                    image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "den-3",
+                    category: "dental",
+                    name: "Tambal Gigi",
+                    description: "Restorasi struktur gigi yang berlubang atau mengalami kerusakan ringan menggunakan bahan tambal sewarna gigi untuk mengembalikan fungsi kunyah dan perlindungan gigi.",
+                    duration: "45 – 60 Menit",
+                    price: "Mulai Rp [Harga Placeholder]",
+                    image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "den-4",
+                    category: "dental",
+                    name: "Perawatan Gigi & Mulut Komprehensif",
+                    description: "Berbagai layanan pemeliharaan dan perawatan kesehatan gigi lainnya yang direncanakan secara bertahap sesuai diagnosis klinis dokter gigi.",
+                    duration: "Menyesuaikan Prosedur",
+                    price: "Berdasarkan Konsultasi",
+                    image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=80"
+                }
+            ],
+
+            // DATA PROFIL DOKTER & TENAGA PROFESIONAL (Placeholder bersih, tidak mengarang identitas)
+            doctors: [
+                {
+                    id: "dok-1",
+                    name: "[Nama Lengkap Dokter Estetika, Gelar]",
+                    role: "Dokter Estetika / Penanggung Jawab Layanan Kulit",
+                    specialization: "Perawatan Kesehatan Kulit & Estetika Medik Dasar",
+                    education: "[Nama Universitas — Pendidikan Profesi Dokter]",
+                    experience: "[Informasi Pengalaman / Sertifikasi Kompetensi Estetika]",
+                    schedule: "Senin, Rabu, Jumat",
+                    photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: "dok-2",
+                    name: "[Nama Lengkap Dokter Gigi, drg.]",
+                    role: "Dokter Gigi / Penanggung Jawab Layanan Dental",
+                    specialization: "Kesehatan Gigi Umum, Preventif & Restorasi",
+                    education: "[Nama Universitas — Pendidikan Profesi Dokter Gigi]",
+                    experience: "[Informasi Pengalaman Praktik / Keanggotaan Organisasi Profesi]",
+                    schedule: "Selasa, Kamis, Sabtu",
+                    photo: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    id: "dok-3",
+                    name: "[Nama Tenaga Profesional / Perawat Klinis]",
+                    role: "Perawat Klinis & Asisten Perawatan",
+                    specialization: "Pendampingan Prosedur Estetika & Sterilisasi Klinis",
+                    education: "[Institusi Pendidikan Keperawatan / Kesehatan]",
+                    experience: "[Informasi Sertifikasi Pelatihan Klinis]",
+                    schedule: "Senin – Sabtu",
+                    photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80"
+                }
+            ],
+
+            // DATA ARTIKEL EDUKASI
+            articles: [
+                {
+                    id: "art-1",
+                    category: "Kesehatan Gigi",
+                    readTime: "4 Menit Baca",
+                    title: "Cara Menjaga Kesehatan Gigi dan Gusi dalam Aktivitas Sehari-hari",
+                    excerpt: "Kebiasaan menyikat gigi dengan teknik yang tepat dan pemilihan waktu pembersihan berperan penting dalam mencegah penumpukan plak.",
+                    content: `
+                        <p class="mb-4">Menjaga kesehatan rongga mulut merupakan bagian integral dari kesehatan tubuh secara keseluruhan. Kebersihan gigi yang terjaga membantu mencegah timbulnya karies (gigi berlubang) maupun peradangan pada jaringan gusi.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">1. Teknik dan Waktu Menyikat Gigi</h4>
+                        <p class="mb-4">Sikat gigi minimal dua kali sehari—pada pagi hari setelah sarapan dan malam hari sebelum tidur. Gunakan sikat berbulu lembut dengan gerakan memutar perlahan dari arah gusi ke ujung gigi agar permukaan gigi bersih tanpa melukai jaringan gusi.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">2. Membersihkan Sela-Sela Gigi</h4>
+                        <p class="mb-4">Bulu sikat gigi sering kali tidak mampu menjangkau area sempit di antara dua gigi. Penggunaan benang gigi (dental floss) secara rutin membantu mengangkat sisa makanan yang tertinggal di area tersebut.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">3. Pola Konsumsi Makanan dan Air Putih</h4>
+                        <p>Membatasi konsumsi makanan maupun minuman tinggi gula yang lengket, serta membiasakan minum air putih setelah makan, membantu menjaga tingkat keasaman (pH) di dalam rongga mulut tetap seimbang.</p>
+                    `,
+                    image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "art-2",
+                    category: "Kesehatan Gigi",
+                    readTime: "3 Menit Baca",
+                    title: "Pentingnya Pemeriksaan Gigi Rutin Setiap Enam Bulan Sekali",
+                    excerpt: "Pemeriksaan berkala memungkinkan dokter gigi memantau kondisi rongga mulut sejak dini sebelum muncul keluhan rasa nyeri.",
+                    content: `
+                        <p class="mb-4">Banyak orang baru mengunjungi dokter gigi ketika merasakan nyeri atau ketidaknyamanan saat mengunyah. Padahal, sejumlah permasalahan gigi dan gusi pada tahap awal sering kali tidak menimbulkan gejala yang terasa.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">Deteksi Dini Masalah Rongga Mulut</h4>
+                        <p class="mb-4">Melalui pemeriksaan rutin setiap enam bulan, dokter gigi dapat mendeteksi lubang gigi berukuran kecil, penumpukan karang gigi, hingga perubahan pada jaringan lunak mulut secara lebih awal.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">Pembersihan Karang Gigi Profesional</h4>
+                        <p>Plak yang mengeras menjadi karang gigi tidak dapat dibersihkan hanya dengan menyikat gigi biasa. Tindakan scaling secara berkala membantu menjaga gusi tetap sehat dan mencegah bau mulut.</p>
+                    `,
+                    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "art-3",
+                    category: "Perawatan Kulit",
+                    readTime: "4 Menit Baca",
+                    title: "Memahami Dasar Perawatan Kulit (Basic Skincare) yang Tepat",
+                    excerpt: "Perawatan kulit tidak selalu membutuhkan tahapan yang rumit. Fokus utama terletak pada pembersihan, hidrasi, dan perlindungan.",
+                    content: `
+                        <p class="mb-4">Setiap individu memiliki karakteristik dan kebutuhan kulit yang berbeda. Sebelum menggunakan berbagai produk perawatan, memahami tiga pilar dasar perawatan kulit sangat membantu menjaga kesehatan lapisan pelindung kulit (skin barrier).</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">1. Pembersih (Cleanser) yang Lembut</h4>
+                        <p class="mb-4">Pilih pembersih wajah yang mampu mengangkat debu, minyak berlebih, dan sisa riasan tanpa membuat kulit terasa tertarik atau kering setelah dibilas.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">2. Pelembap (Moisturizer)</h4>
+                        <p class="mb-4">Semua jenis kulit—termasuk kulit berminyak—membutuhkan hidrasi yang cukup agar fungsi pelindung kulit tetap optimal.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">3. Tabir Surya (Sunscreen)</h4>
+                        <p>Penggunaan tabir surya pada pagi dan siang hari membantu melindungi kulit dari paparan sinar ultraviolet yang dapat memengaruhi elastisitas dan kesehatan kulit jangka panjang.</p>
+                    `,
+                    image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "art-4",
+                    category: "Gaya Hidup & Kulit",
+                    readTime: "3 Menit Baca",
+                    title: "Kebiasaan Harian yang Mendukung Kesehatan Kulit dari Dalam",
+                    excerpt: "Selain perawatan topikal, pola istirahat, hidrasi tubuh, dan pengelolaan stres turut memengaruhi kondisi kulit Anda.",
+                    content: `
+                        <p class="mb-4">Kulit merupakan organ terbesar tubuh yang mencerminkan keseimbangan gaya hidup sehari-hari. Perawatan di klinik maupun penggunaan produk topikal akan bekerja lebih selaras apabila didukung oleh kebiasaan harian yang sehat.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">Kecukupan Waktu Istirahat</h4>
+                        <p class="mb-4">Proses regenerasi sel kulit berlangsung optimal saat tubuh beristirahat dengan cukup pada malam hari. Tidur yang teratur membantu menjaga kesegaran tampilan kulit.</p>
+                        <h4 class="font-serif text-xl font-semibold text-charcoal-900 mt-6 mb-2">Hidrasi dan Asupan Nutrisi Seimbang</h4>
+                        <p>Memenuhi kebutuhan cairan harian serta mengonsumsi makanan yang kaya vitamin, mineral, dan antioksidan mendukung fungsi alami kulit dalam mempertahankan kelembapan dan ketahanannya.</p>
+                    `,
+                    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80"
+                }
+            ],
+
+            // DATA FAQ (MUDAH DIEDIT)
+            faqs: [
+                {
+                    question: "Bagaimana cara membuat janji temu?",
+                    answer: "Anda dapat mengisi formulir Buat Janji Temu langsung di halaman website ini. Setelah formulir dikirim, sistem akan menyusun pesan otomatis yang dapat langsung Anda kirimkan ke WhatsApp resmi klinik untuk proses konfirmasi jadwal oleh tim administrasi kami."
+                },
+                {
+                    question: "Apakah perlu konsultasi sebelum perawatan?",
+                    answer: "Ya, kami sangat menyarankan sesi konsultasi terlebih dahulu, terutama bagi pasien baru. Melalui konsultasi, dokter dapat mengevaluasi kondisi kulit atau kesehatan gigi Anda secara langsung sehingga jenis tindakan yang dipilih benar-benar sesuai dengan kebutuhan dan kondisi medis Anda."
+                },
+                {
+                    question: "Bagaimana cara mengetahui perawatan yang sesuai?",
+                    answer: "Setiap pasien memiliki kondisi kulit dan struktur gigi yang unik. Dokter kami akan melakukan pemeriksaan awal, mendengarkan keluhan atau tujuan perawatan Anda, serta memberikan penjelasan mengenai pilihan perawatan yang tersedia beserta tahapan prosedurnya."
+                },
+                {
+                    question: "Apakah tersedia konsultasi kesehatan gigi?",
+                    answer: "Tersedia. Anda dapat menjadwalkan sesi konsultasi kesehatan gigi secara terpisah maupun bersamaan dengan pemeriksaan rutin untuk berdiskusi mengenai keluhan gigi, gusi, pembersihan karang gigi (scaling), atau rencana perawatan gigi lainnya."
+                },
+                {
+                    question: "Bagaimana kebijakan perubahan jadwal?",
+                    answer: "Apabila Anda berhalangan hadir atau perlu menjadwalkan ulang kunjungan, silakan menghubungi tim resepsionis kami melalui WhatsApp minimal 1 hari (24 jam) sebelum jadwal yang telah disepakati agar kami dapat membantu mengatur ulang waktu kunjungan Anda."
+                }
+            ]
+        };
+    </script>
+
+    <!-- =====================================================================
+         A. NAVIGATION BAR
+         ===================================================================== -->
+    <header id="navbar" class="sticky top-0 z-40 bg-cream-50/95 border-b border-cream-200 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Teks -->
+                <a href="#beranda" class="flex flex-col group">
+                    <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-wider text-charcoal-900 group-hover:text-sage-600 transition-colors">
+                        AURA ESTETIKA &amp; DENTAL
+                    </span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-charcoal-500 mt-0.5">
+                        Aesthetic &amp; Dental Care Clinic
+                    </span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-charcoal-700">
+                    <a href="#beranda" class="hover:text-sage-600 transition-colors py-2">Beranda</a>
+                    <a href="#tentang" class="hover:text-sage-600 transition-colors py-2">Tentang Klinik</a>
+                    <a href="#layanan" class="hover:text-sage-600 transition-colors py-2">Layanan</a>
+                    <a href="#dokter" class="hover:text-sage-600 transition-colors py-2">Dokter</a>
+                    <a href="#artikel" class="hover:text-sage-600 transition-colors py-2">Artikel</a>
+                    <a href="#kontak" class="hover:text-sage-600 transition-colors py-2">Kontak</a>
+                </nav>
+
+                <!-- Tombol Buat Janji (Desktop) & Hamburger (Mobile) -->
+                <div class="flex items-center space-x-3">
+                    <a href="#janji-temu" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-sage-500 text-white text-sm font-medium hover:bg-sage-600 transition-colors">
+                        Buat Janji
+                    </a>
+                    
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" class="lg:hidden p-2.5 rounded-lg text-charcoal-800 hover:bg-cream-200 focus:outline-none">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream-50 border-b border-cream-200 px-4 pt-2 pb-6 space-y-1">
+            <a href="#beranda" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-charcoal-800 hover:bg-cream-100">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-charcoal-800 hover:bg-cream-100">Tentang Klinik</a>
+            <a href="#layanan" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-charcoal-800 hover:bg-cream-100">Layanan</a>
+            <a href="#dokter" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-charcoal-800 hover:bg-cream-100">Dokter</a>
+            <a href="#artikel" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-charcoal-800 hover:bg-cream-100">Artikel</a>
+            <a href="#kontak" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-charcoal-800 hover:bg-cream-100">Kontak</a>
+            <div class="pt-3 px-3">
+                <a href="#janji-temu" class="mobile-link block w-full text-center px-5 py-3 rounded-lg bg-sage-500 text-white text-base font-medium hover:bg-sage-600">
+                    Buat Janji Temu
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             B. HERO SECTION
+             ===================================================================== -->
+        <section id="beranda" class="bg-cream-100 border-b border-cream-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    
+                    <!-- Kolom Teks Editorial -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">
+                            <span class="w-6 h-[1px] bg-gold-muted"></span>
+                            <span>Klinik Estetika &amp; Kesehatan Gigi</span>
+                        </div>
+                        
+                        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal-900 leading-[1.12]">
+                            Rawat Diri, Bangun Percaya Diri.
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-charcoal-700 leading-relaxed max-w-xl font-normal">
+                            Perawatan estetika dan kesehatan gigi dengan pendekatan profesional, nyaman, dan berorientasi pada kebutuhan setiap pasien.
+                        </p>
+                        
+                        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <a href="#janji-temu" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-sage-500 text-white text-sm font-medium hover:bg-sage-600 transition-colors">
+                                Buat Janji
+                            </a>
+                            <a href="#layanan" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg border border-charcoal-900/20 bg-cream-50 text-charcoal-900 text-sm font-medium hover:border-sage-500 hover:text-sage-700 transition-colors">
+                                Lihat Perawatan
+                            </a>
+                        </div>
+
+                        <!-- Highlight Standar Klinik -->
+                        <div class="pt-8 mt-8 border-t border-cream-300 grid grid-cols-3 gap-4">
+                            <div>
+                                <p class="font-editorial text-lg sm:text-xl font-semibold text-charcoal-900">Higienis</p>
+                                <p class="text-xs text-charcoal-500 mt-1">Protokol sterilisasi alat &amp; ruang perawatan</p>
+                            </div>
+                            <div>
+                                <p class="font-editorial text-lg sm:text-xl font-semibold text-charcoal-900">Personal</p>
+                                <p class="text-xs text-charcoal-500 mt-1">Konsultasi mendalam sesuai kondisi pasien</p>
+                            </div>
+                            <div>
+                                <p class="font-editorial text-lg sm:text-xl font-semibold text-charcoal-900">Terintegrasi</p>
+                                <p class="text-xs text-charcoal-500 mt-1">Layanan kulit &amp; gigi dalam satu atap</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Visual Klinik -->
+                    <div class="lg:col-span-6">
+                        <div class="relative">
+                            <div class="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] rounded-2xl overflow-hidden bg-cream-200 border border-cream-300">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1200&q=85" 
+                                    alt="Interior Ruang Klinik AURA ESTETIKA & DENTAL yang bersih dan tenang" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/800x1000/EFEAE1/3B4B3D?text=AURA+ESTETIKA+%26+DENTAL'"
+                                >
+                            </div>
+                            <!-- Aksen Caption Editorial -->
+                            <div class="mt-4 flex items-center justify-between text-xs text-charcoal-500 px-1">
+                                <span>Suasana ruang perawatan yang dirancang untuk ketenangan pasien</span>
+                                <span class="text-gold-dark font-medium">AURA CLINIC</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             C. TENTANG KLINIK
+             ===================================================================== -->
+        <section id="tentang" class="py-20 sm:py-28 bg-cream-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    
+                    <!-- Judul & Filosofi Utama -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <p class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Tentang Klinik</p>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-charcoal-900 leading-tight">
+                            Ruang Perawatan yang Mengutamakan Kenyamanan, Kejelasan, dan Kepercayaan.
+                        </h2>
+                        <div class="w-12 h-[1.5px] bg-gold-muted"></div>
+                        <p class="text-charcoal-700 leading-relaxed text-sm sm:text-base">
+                            AURA ESTETIKA &amp; DENTAL hadir dengan filosofi bahwa perawatan kesehatan gigi dan estetika kulit sebaiknya dijalani tanpa rasa terburu-buru maupun kekhawatiran. Kami percaya setiap pasien berhak mendapatkan penjelasan yang jujur, transparan, dan mudah dipahami sebelum menjalani tindakan apa pun.
+                        </p>
+                    </div>
+
+                    <!-- Pilar Pelayanan (Komposisi Asimetris Bersih) -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 pt-2">
+                        <div class="border-t border-cream-300 pt-5">
+                            <span class="text-xs font-semibold text-gold-dark tracking-wider">01</span>
+                            <h3 class="font-editorial text-2xl font-semibold text-charcoal-900 mt-2 mb-2">Pendekatan Konsultasi</h3>
+                            <p class="text-sm text-charcoal-700 leading-relaxed">
+                                Setiap kunjungan diawali dengan mendengarkan kebutuhan dan riwayat kesehatan Anda. Dokter memberikan rekomendasi perawatan secara bertahap dan terukur sesuai indikasi klinis.
+                            </p>
+                        </div>
+
+                        <div class="border-t border-cream-300 pt-5">
+                            <span class="text-xs font-semibold text-gold-dark tracking-wider">02</span>
+                            <h3 class="font-editorial text-2xl font-semibold text-charcoal-900 mt-2 mb-2">Kebersihan &amp; Sterilisasi</h3>
+                            <p class="text-sm text-charcoal-700 leading-relaxed">
+                                Standar kebersihan lingkungan klinik serta sterilisasi instrumen medis diterapkan secara ketat di setiap ruang perawatan demi keamanan pasien dan tenaga medis.
+                            </p>
+                        </div>
+
+                        <div class="border-t border-cream-300 pt-5">
+                            <span class="text-xs font-semibold text-gold-dark tracking-wider">03</span>
+                            <h3 class="font-editorial text-2xl font-semibold text-charcoal-900 mt-2 mb-2">Kenyamanan Pasien</h3>
+                            <p class="text-sm text-charcoal-700 leading-relaxed">
+                                Tata ruang bernuansa hangat, privasi ruang tindakan, dan pengaturan jadwal janji temu dirancang untuk meminimalkan waktu tunggu dan menghadirkan pengalaman yang tenang.
+                            </p>
+                        </div>
+
+                        <div class="border-t border-cream-300 pt-5">
+                            <span class="text-xs font-semibold text-gold-dark tracking-wider">04</span>
+                            <h3 class="font-editorial text-2xl font-semibold text-charcoal-900 mt-2 mb-2">Komitmen Profesional</h3>
+                            <p class="text-sm text-charcoal-700 leading-relaxed">
+                                Seluruh layanan ditangani oleh dokter dan tenaga kesehatan yang berkompeten dengan mengedepankan etika profesi serta keselamatan pasien di atas segalanya.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             D. LAYANAN PERAWATAN (Estetika & Dental)
+             ===================================================================== -->
+        <section id="layanan" class="py-20 sm:py-28 bg-cream-100 border-y border-cream-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <!-- Header Bagian Layanan & Filter Kategori -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div class="max-w-2xl space-y-3">
+                        <p class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Layanan Perawatan</p>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-charcoal-900">
+                            Perawatan Estetika Kulit &amp; Kesehatan Gigi
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal-700">
+                            Pilih kategori layanan untuk melihat informasi prosedur, estimasi durasi, dan menjadwalkan sesi konsultasi bersama dokter kami.
+                        </p>
+                    </div>
+
+                    <!-- Tab Filter Interaktif -->
+                    <div class="inline-flex p-1.5 rounded-xl bg-cream-200 border border-cream-300 self-start">
+                        <button type="button" data-filter="all" class="service-tab px-4 py-2 rounded-lg text-sm font-medium bg-sage-500 text-white transition-colors">
+                            Semua Layanan
+                        </button>
+                        <button type="button" data-filter="estetika" class="service-tab px-4 py-2 rounded-lg text-sm font-medium text-charcoal-700 hover:text-charcoal-900 transition-colors">
+                            Estetika
+                        </button>
+                        <button type="button" data-filter="dental" class="service-tab px-4 py-2 rounded-lg text-sm font-medium text-charcoal-700 hover:text-charcoal-900 transition-colors">
+                            Dental
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Layanan (Dirender secara dinamis dari CLINIC_CONFIG.services) -->
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Konten diisi oleh JavaScript -->
+                </div>
+
+                <!-- Catatan Etis Medis -->
+                <div class="mt-10 p-5 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm text-charcoal-600 flex items-start space-x-3">
+                    <svg class="w-5 h-5 text-sage-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <p>
+                        <strong>Catatan Informasi:</strong> Jenis perawatan, durasi tindakan, dan biaya dapat menyesuaikan kondisi klinis masing-masing pasien setelah dilakukan pemeriksaan langsung oleh dokter saat sesi konsultasi.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             E. PROFIL DOKTER DAN TENAGA PROFESIONAL
+             ===================================================================== -->
+        <section id="dokter" class="py-20 sm:py-28 bg-cream-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <div class="max-w-2xl space-y-3 mb-14">
+                    <p class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Tim Medis &amp; Profesional</p>
+                    <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-charcoal-900">
+                        Ditangani oleh Tenaga Profesional yang Berdedikasi
+                    </h2>
+                    <p class="text-sm sm:text-base text-charcoal-700">
+                        Mengenal dokter dan tenaga kesehatan yang mendampingi proses konsultasi serta perawatan Anda di AURA ESTETIKA &amp; DENTAL.
+                    </p>
+                </div>
+
+                <!-- Daftar Profil Dokter (Dirender dari CLINIC_CONFIG.doctors) -->
+                <div id="doctors-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <!-- Konten diisi oleh JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             F. FASILITAS KLINIK (Galeri Editorial Bervariasi)
+             ===================================================================== -->
+        <section id="fasilitas" class="py-20 sm:py-28 bg-cream-100 border-y border-cream-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div class="max-w-2xl space-y-3">
+                        <p class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Fasilitas Klinik</p>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-charcoal-900">
+                            Lingkungan Bersih, Tertata, dan Nyaman
+                        </h2>
+                    </div>
+                    <p class="text-sm text-charcoal-600 max-w-md">
+                        Setiap sudut klinik dirancang untuk mendukung standar kebersihan medis sekaligus menghadirkan suasana yang menenangkan bagi pasien.
+                    </p>
+                </div>
+
+                <!-- Layout Galeri Bervariasi (Editorial Grid) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    
+                    <!-- Item 1: Area Resepsionis (Lebar 7 kolom) -->
+                    <figure class="md:col-span-7 group">
+                        <div class="aspect-[16/10] rounded-xl overflow-hidden bg-cream-200 border border-cream-300">
+                            <img 
+                                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1100&q=80" 
+                                alt="Area Resepsionis AURA ESTETIKA & DENTAL" 
+                                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/900x560/EFEAE1/3B4B3D?text=Area+Resepsionis'"
+                            >
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between text-sm">
+                            <span class="font-medium text-charcoal-900">Area Resepsionis</span>
+                            <span class="text-xs text-charcoal-500">Registrasi &amp; informasi layanan</span>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Item 2: Area Tunggu (Lebar 5 kolom) -->
+                    <figure class="md:col-span-5 group">
+                        <div class="aspect-[16/10] md:aspect-[4/3.55] rounded-xl overflow-hidden bg-cream-200 border border-cream-300">
+                            <img 
+                                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" 
+                                alt="Area Tunggu Pasien yang Nyaman" 
+                                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/700x600/EFEAE1/3B4B3D?text=Area+Tunggu'"
+                            >
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between text-sm">
+                            <span class="font-medium text-charcoal-900">Area Tunggu Pasien</span>
+                            <span class="text-xs text-charcoal-500">Suasana tenang dengan pencahayaan hangat</span>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Item 3: Ruang Konsultasi (Lebar 4 kolom) -->
+                    <figure class="md:col-span-4 group">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden bg-cream-200 border border-cream-300">
+                            <img 
+                                src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=80" 
+                                alt="Ruang Konsultasi Medis" 
+                                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/600x450/EFEAE1/3B4B3D?text=Ruang+Konsultasi'"
+                            >
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between text-sm">
+                            <span class="font-medium text-charcoal-900">Ruang Konsultasi</span>
+                            <span class="text-xs text-charcoal-500">Privasi diskusi bersama dokter</span>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Item 4: Ruang Perawatan Estetika & Dental (Lebar 4 kolom) -->
+                    <figure class="md:col-span-4 group">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden bg-cream-200 border border-cream-300">
+                            <img 
+                                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" 
+                                alt="Ruang Perawatan Klinik" 
+                                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/600x450/EFEAE1/3B4B3D?text=Ruang+Perawatan'"
+                            >
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between text-sm">
+                            <span class="font-medium text-charcoal-900">Ruang Perawatan</span>
+                            <span class="text-xs text-charcoal-500">Ruang tindakan estetika &amp; dental</span>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Item 5: Peralatan Klinik & Sterilisasi (Lebar 4 kolom) -->
+                    <figure class="md:col-span-4 group">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden bg-cream-200 border border-cream-300">
+                            <img 
+                                src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=80" 
+                                alt="Peralatan Klinik Terstandar" 
+                                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                                onerror="this.src='https://placehold.co/600x450/EFEAE1/3B4B3D?text=Peralatan+Klinik'"
+                            >
+                        </div>
+                        <figcaption class="mt-3 flex items-center justify-between text-sm">
+                            <span class="font-medium text-charcoal-900">Peralatan Klinik</span>
+                            <span class="text-xs text-charcoal-500">Instrumen medis higienis &amp; terawat</span>
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             G. BUAT JANJI TEMU (INTERACTIVE APPOINTMENT FORM + WHATSAPP)
+             ===================================================================== -->
+        <section id="janji-temu" class="py-20 sm:py-28 bg-cream-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                    
+                    <!-- Kolom Informasi Alur Janji Temu -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <p class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Reservasi Kunjungan</p>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-charcoal-900">
+                            Buat Janji Temu dengan Mudah
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal-700 leading-relaxed">
+                            Silakan lengkapi formulir di samping untuk mengajukan jadwal konsultasi atau perawatan. Data yang Anda isi akan disusun secara otomatis menjadi pesan WhatsApp resmi ke bagian administrasi klinik.
+                        </p>
+
+                        <!-- Langkah Proses -->
+                        <div class="space-y-4 pt-4 border-t border-cream-300">
+                            <div class="flex items-start space-x-3.5">
+                                <span class="w-6 h-6 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-charcoal-900">Isi Formulir Jadwal</h3>
+                                    <p class="text-xs text-charcoal-600 mt-0.5">Pilih layanan yang dibutuhkan serta tanggal dan jam kunjungan yang diinginkan.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3.5">
+                                <span class="w-6 h-6 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-charcoal-900">Kirim Pesan WhatsApp Otomatis</h3>
+                                    <p class="text-xs text-charcoal-600 mt-0.5">Sistem menyiapkan format pesan rapi agar Anda tidak perlu mengetik ulang detailnya.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3.5">
+                                <span class="w-6 h-6 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-charcoal-900">Konfirmasi oleh Admin Klinik</h3>
+                                    <p class="text-xs text-charcoal-600 mt-0.5">Tim resepsionis kami akan memeriksa ketersediaan jadwal dokter dan mengirimkan konfirmasi resmi.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kotak Pemberitahuan Penting -->
+                        <div class="p-4 rounded-xl bg-cream-100 border border-gold-muted/40 text-xs text-charcoal-700 leading-relaxed">
+                            <strong class="text-charcoal-900 block mb-1">Pemberitahuan Penting:</strong>
+                            Pengajuan jadwal melalui formulir ini merupakan permohonan reservasi dan <strong>belum berarti janji temu telah terkonfirmasi</strong> sebelum Anda menerima balasan konfirmasi dari tim administrasi klinik kami.
+                        </div>
+                    </div>
+
+                    <!-- Kolom Formulir Interaktif -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-cream-100 border border-cream-300 rounded-2xl p-6 sm:p-10">
+                            <form id="appointment-form" class="space-y-5" novalidate>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <!-- Nama Pasien -->
+                                    <div>
+                                        <label for="patient-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">
+                                            Nama Lengkap Pasien <span class="text-red-600">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            id="patient-name" 
+                                            required 
+                                            placeholder="Contoh: Ibu / Bapak / Sdr. Nama Anda"
+                                            class="w-full px-4 py-3 rounded-lg bg-cream-50 border border-cream-300 text-sm text-charcoal-900 focus:outline-none focus:border-sage-500"
+                                        >
+                                    </div>
+
+                                    <!-- Nomor WhatsApp -->
+                                    <div>
+                                        <label for="patient-wa" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">
+                                            Nomor WhatsApp Aktif <span class="text-red-600">*</span>
+                                        </label>
+                                        <input 
+                                            type="tel" 
+                                            id="patient-wa" 
+                                            required 
+                                            placeholder="Contoh: 081234567890"
+                                            class="w-full px-4 py-3 rounded-lg bg-cream-50 border border-cream-300 text-sm text-charcoal-900 focus:outline-none focus:border-sage-500"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <!-- Pilihan Layanan -->
+                                    <div>
+                                        <label for="service-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">
+                                            Pilihan Layanan <span class="text-red-600">*</span>
+                                        </label>
+                                        <select 
+                                            id="service-select" 
+                                            required
+                                            class="w-full px-4 py-3 rounded-lg bg-cream-50 border border-cream-300 text-sm text-charcoal-900 focus:outline-none focus:border-sage-500"
+                                        >
+                                            <option value="">-- Pilih Layanan Perawatan --</option>
+                                            <!-- Opsi diisi oleh JS -->
+                                        </select>
+                                    </div>
+
+                                    <!-- Pilihan Dokter (Opsional) -->
+                                    <div>
+                                        <label for="doctor-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">
+                                            Pilihan Dokter <span class="text-charcoal-500 font-normal">(Opsional)</span>
+                                        </label>
+                                        <select 
+                                            id="doctor-select"
+                                            class="w-full px-4 py-3 rounded-lg bg-cream-50 border border-cream-300 text-sm text-charcoal-900 focus:outline-none focus:border-sage-500"
+                                        >
+                                            <option value="Sesuai Jadwal Dokter yang Tersedia">Sesuai Jadwal Dokter yang Tersedia</option>
+                                            <!-- Opsi dokter diisi oleh JS -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <!-- Tanggal Kunjungan -->
+                                    <div>
+                                        <label for="visit-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">
+                                            Tanggal Kunjungan <span class="text-red-600">*</span>
+                                        </label>
+                                        <input 
+                                            type="date" 
+                                            id="visit-date" 
+                                            required
+                                            class="w-full px-4 py-3 rounded-lg bg-cream-50 border border-cream-300 text-sm text-charcoal-900 focus:outline-none focus:border-sage-500"
+                                        >
+                                    </div>
+
+                                    <!-- Jam Kunjungan -->
+                                    <div>
+                                        <label for="visit-time" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">
+                                            Preferensi Jam Kunjungan <span class="text-red-600">*</span>
+                                        </label>
+                                        <select 
+                                            id="visit-time" 
+                                            required
+                                            class="w-full px-4 py-3 rounded-lg bg-cream-50 border border-cream-300 text-sm text-charcoal-900 focus:outline-none focus:border-sage-500"
+                                        >
+                                            <option value="">-- Pilih Jam --</option>
+                                            <option value="09.00 WIB">09.00 WIB</option>
+                                            <option value="10.00 WIB">10.00 WIB</option>
+                                            <option value="11.00 WIB">11.00 WIB</option>
+                                            <option value="13.00 WIB">13.00 WIB</option>
+                                            <option value="14.00 WIB">14.00 WIB</option>
+                                            <option value="15.00 WIB">15.00 WIB</option>
+                                            <option value="16.00 WIB">16.00 WIB</option>
+                                            <option value="18.30 WIB">18.30 WIB</option>
+                                            <option value="19.30 WIB">19.30 WIB</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Catatan Tambahan -->
+                                <div>
+                                    <label for="patient-notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">
+                                        Catatan Tambahan / Keluhan Singkat <span class="text-charcoal-500 font-normal">(Opsional)</span>
+                                    </label>
+                                    <textarea 
+                                        id="patient-notes" 
+                                        rows="3" 
+                                        placeholder="Tuliskan keluhan singkat, riwayat alergi, atau pertanyaan awal jika ada..."
+                                        class="w-full px-4 py-3 rounded-lg bg-cream-50 border border-cream-300 text-sm text-charcoal-900 focus:outline-none focus:border-sage-500"
+                                    ></textarea>
+                                </div>
+
+                                <!-- Pesan Validasi Error -->
+                                <div id="form-error" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+                                    Mohon lengkapi seluruh kolom bertanda bintang (*) sebelum menyiapkan pesan WhatsApp.
+                                </div>
+
+                                <!-- Tombol Submit -->
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full py-3.5 px-6 rounded-lg bg-sage-500 text-white text-sm font-medium hover:bg-sage-600 transition-colors flex items-center justify-center space-x-2">
+                                        <span>Susun Pesan Janji Temu via WhatsApp</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Hasil Preview Pesan WhatsApp Setelah Form Dikirim -->
+                            <div id="wa-result-box" class="hidden mt-8 pt-6 border-t border-cream-300 fade-in">
+                                <div class="p-4 rounded-xl bg-sage-50 border border-sage-200 mb-4">
+                                    <div class="flex items-start space-x-3">
+                                        <svg class="w-5 h-5 text-sage-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        <div class="text-xs sm:text-sm text-charcoal-800">
+                                            <p class="font-semibold text-sage-800">Draft Pesan Pengajuan Jadwal Siap Dikirim</p>
+                                            <p class="mt-1 text-charcoal-700">
+                                                Harap diperhatikan bahwa <strong>pengajuan jadwal ini belum berarti janji temu telah dikonfirmasi oleh klinik</strong>. Silakan klik tombol di bawah untuk mengirim pesan ke WhatsApp resmi klinik dan menunggu balasan konfirmasi dari staf kami.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-cream-50 border border-cream-300 rounded-xl p-4 mb-4">
+                                    <p class="text-[11px] uppercase tracking-wider text-charcoal-500 font-semibold mb-2">Pratinjau Pesan WhatsApp:</p>
+                                    <pre id="wa-message-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-charcoal-800 leading-relaxed"></pre>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-lg bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-colors text-center">
+                                        Buka &amp; Kirim di WhatsApp Sekarang
+                                    </a>
+                                    <button type="button" id="copy-wa-btn" class="py-3 px-5 rounded-lg border border-cream-300 bg-cream-50 text-charcoal-800 text-sm font-medium hover:bg-cream-200 transition-colors">
+                                        Salin Teks Pesan
+                                    </button>
+                                </div>
+                                <p id="copy-feedback" class="hidden text-xs text-sage-700 mt-2 text-center">Teks pesan berhasil disalin ke papan klip.</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             H. ARTIKEL DAN EDUKASI
+             ===================================================================== -->
+        <section id="artikel" class="py-20 sm:py-28 bg-cream-100 border-t border-cream-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div class="max-w-2xl space-y-3">
+                        <p class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Edukasi Kesehatan</p>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-charcoal-900">
+                            Artikel &amp; Panduan Perawatan Harian
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal-700">
+                            Informasi edukatif seputar pemeliharaan kesehatan gigi dan perawatan kulit dasar yang dapat diterapkan sehari-hari.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Grid Artikel (Dirender dari CLINIC_CONFIG.articles) -->
+                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+                    <!-- Konten diisi oleh JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             I. FAQ (PERTANYAAN YANG SERING DIAJUKAN)
+             ===================================================================== -->
+        <section id="faq" class="py-20 sm:py-28 bg-cream-50 border-t border-cream-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <div class="text-center space-y-3 mb-14">
+                    <p class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Informasi Pasien</p>
+                    <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-charcoal-900">
+                        Pertanyaan yang Sering Diajukan
+                    </h2>
+                    <p class="text-sm sm:text-base text-charcoal-700">
+                        Jawaban atas beberapa pertanyaan umum seputar prosedur konsultasi dan reservasi kunjungan di klinik kami.
+                    </p>
+                </div>
+
+                <!-- Daftar Accordion FAQ (Dirender dari CLINIC_CONFIG.faqs) -->
+                <div id="faq-list" class="divide-y divide-cream-300 border-y border-cream-300">
+                    <!-- Konten diisi oleh JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             J. CALL TO ACTION (CTA)
+             ===================================================================== -->
+        <section class="py-20 sm:py-24 bg-sage-700 text-cream-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 text-center space-y-6">
+                <p class="text-xs uppercase tracking-[0.22em] text-sage-200 font-medium">AURA ESTETIKA &amp; DENTAL</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-white leading-tight">
+                    Mulai Perjalanan Perawatan Anda Bersama Aura.
+                </h2>
+                <p class="text-sm sm:text-base text-sage-100 max-w-xl mx-auto leading-relaxed">
+                    Jadwalkan sesi konsultasi bersama dokter kami untuk mendiskusikan perawatan kulit maupun kesehatan gigi yang paling sesuai dengan kebutuhan Anda.
+                </p>
+                <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#janji-temu" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-cream-50 text-sage-800 text-sm font-semibold hover:bg-cream-200 transition-colors">
+                        Buat Janji Temu
+                    </a>
+                    <a id="cta-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-lg border border-sage-300/50 text-white text-sm font-medium hover:bg-sage-600 transition-colors">
+                        Hubungi via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         K. FOOTER
+         ===================================================================== -->
+    <footer id="kontak" class="bg-cream-100 border-t border-cream-300 text-charcoal-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+                
+                <!-- Kolom 1: Identitas Klinik (4 kolom) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div>
+                        <span class="font-editorial text-2xl font-semibold tracking-wider text-charcoal-900 block">
+                            AURA ESTETIKA &amp; DENTAL
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-charcoal-500">
+                            Aesthetic &amp; Dental Care Clinic
+                        </span>
+                    </div>
+                    <p class="text-sm text-charcoal-600 leading-relaxed max-w-sm">
+                        Klinik pelayanan perawatan estetika kulit dan kesehatan gigi yang mengedepankan kebersihan, kenyamanan ruang, serta pendekatan medis yang personal bagi setiap pasien.
+                    </p>
+                    <div class="pt-2 text-xs text-charcoal-500 space-y-1">
+                        <p>Instagram: <span id="footer-ig" class="text-charcoal-800 font-medium"></span></p>
+                        <p>Email: <span id="footer-email" class="text-charcoal-800 font-medium"></span></p>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Ringkasan Layanan (3 kolom) -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal-900">Ringkasan Layanan</h3>
+                    <ul class="space-y-2.5 text-sm text-charcoal-600">
+                        <li><a href="#layanan" class="hover:text-sage-600 transition-colors">Skin Consultation</a></li>
+                        <li><a href="#layanan" class="hover:text-sage-600 transition-colors">Facial &amp; Basic Skincare</a></li>
+                        <li><a href="#layanan" class="hover:text-sage-600 transition-colors">Pemeriksaan &amp; Konsultasi Gigi</a></li>
+                        <li><a href="#layanan" class="hover:text-sage-600 transition-colors">Scaling &amp; Tambal Gigi</a></li>
+                        <li><a href="#layanan" class="hover:text-sage-600 transition-colors">Perawatan Gigi &amp; Mulut</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Navigasi (2 kolom) -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal-900">Navigasi</h3>
+                    <ul class="space-y-2.5 text-sm text-charcoal-600">
+                        <li><a href="#beranda" class="hover:text-sage-600 transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-sage-600 transition-colors">Tentang Klinik</a></li>
+                        <li><a href="#dokter" class="hover:text-sage-600 transition-colors">Dokter &amp; Tim</a></li>
+                        <li><a href="#fasilitas" class="hover:text-sage-600 transition-colors">Fasilitas</a></li>
+                        <li><a href="#artikel" class="hover:text-sage-600 transition-colors">Artikel Edukasi</a></li>
+                        <li><a href="#janji-temu" class="hover:text-sage-600 transition-colors">Buat Janji Temu</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Alamat, Jam Operasional & Kontak (3 kolom) -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal-900">Lokasi &amp; Jam Operasional</h3>
+                    <div class="space-y-3 text-sm text-charcoal-600">
+                        <p id="footer-address" class="leading-relaxed"></p>
+                        
+                        <div id="footer-hours" class="space-y-1 text-xs bg-cream-50 p-3.5 rounded-xl border border-cream-300">
+                            <!-- Jam operasional diisi oleh JS -->
+                        </div>
+
+                        <div class="pt-1">
+                            <p class="text-xs text-charcoal-500">WhatsApp Reservasi &amp; Informasi:</p>
+                            <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sage-700 hover:underline">
+                                <!-- Nomor WA diisi oleh JS -->
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="mt-14 pt-8 border-t border-cream-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal-500">
+                <p>&copy; <span id="current-year"></span> AURA ESTETIKA &amp; DENTAL. Seluruh hak cipta dilindungi.</p>
+                <p>Informasi pada situs ini bersifat edukatif dan tidak menggantikan konsultasi medis secara langsung.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL BACA ARTIKEL EDUKASI
+         ===================================================================== -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-charcoal-900/60 p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-cream-50 border border-cream-300 rounded-2xl max-w-2xl w-full overflow-hidden shadow-xl fade-in">
+                <div class="relative h-56 sm:h-64 bg-cream-200">
+                    <img id="modal-article-img" src="" alt="" class="w-full h-full object-cover">
+                    <button id="close-modal-btn" type="button" aria-label="Tutup Artikel" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cream-50/90 text-charcoal-900 flex items-center justify-center hover:bg-white transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex items-center space-x-3 text-xs text-sage-600 font-semibold uppercase tracking-wider mb-2">
+                        <span id="modal-article-cat"></span>
+                        <span>&bull;</span>
+                        <span id="modal-article-time" class="text-charcoal-500 font-normal"></span>
+                    </div>
+                    <h3 id="modal-article-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-charcoal-900 mb-5 leading-snug"></h3>
+                    <div id="modal-article-body" class="text-sm sm:text-base text-charcoal-700 leading-relaxed"></div>
+                    <div class="mt-8 pt-5 border-t border-cream-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-xs text-charcoal-500">Artikel ini bersifat informasi umum, bukan diagnosis medis.</p>
+                        <a href="#janji-temu" id="modal-consult-btn" class="inline-flex justify-center px-5 py-2.5 rounded-lg bg-sage-500 text-white text-xs font-medium hover:bg-sage-600 transition-colors">
+                            Konsultasi dengan Dokter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERAKTIVITAS & RENDER DATA
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set Tahun Saat Ini & Info Footer/CTA dari CLINIC_CONFIG
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            document.getElementById('footer-address').textContent = CLINIC_CONFIG.address;
+            document.getElementById('footer-ig').textContent = CLINIC_CONFIG.socials.instagram;
+            document.getElementById('footer-email').textContent = CLINIC_CONFIG.socials.email;
+
+            const defaultWaUrl = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent("Halo AURA ESTETIKA & DENTAL, saya ingin menanyakan informasi mengenai layanan klinik.")}`;
+            const footerWaLink = document.getElementById('footer-wa-link');
+            footerWaLink.href = defaultWaUrl;
+            footerWaLink.textContent = CLINIC_CONFIG.whatsappDisplay;
+            document.getElementById('cta-wa-btn').href = defaultWaUrl;
+
+            // Render Jam Operasional
+            const hoursContainer = document.getElementById('footer-hours');
+            CLINIC_CONFIG.operationalHours.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between gap-2';
+                row.innerHTML = `<span class="text-charcoal-600">${item.day}</span><span class="font-medium text-charcoal-900">${item.time}</span>`;
+                hoursContainer.appendChild(row);
+            });
+
+            // 2. Navigasi Mobile Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                });
+            });
+
+            // 3. Render Layanan & Filter Kategori
+            const servicesGrid = document.getElementById('services-grid');
+            const serviceSelect = document.getElementById('service-select');
+
+            // Isi dropdown layanan di form janji temu
+            const estGroup = document.createElement('optgroup');
+            estGroup.label = "Layanan Estetika";
+            const denGroup = document.createElement('optgroup');
+            denGroup.label = "Layanan Dental";
+
+            CLINIC_CONFIG.services.forEach(srv => {
+                const opt = document.createElement('option');
+                opt.value = `${srv.name} (${srv.category === 'estetika' ? 'Estetika' : 'Dental'})`;
+                opt.textContent = srv.name;
+                if (srv.category === 'estetika') estGroup.appendChild(opt);
+                else denGroup.appendChild(opt);
+            });
+            serviceSelect.appendChild(estGroup);
+            serviceSelect.appendChild(denGroup);
+
+            function renderServices(filter = 'all') {
+                servicesGrid.innerHTML = '';
+                const filtered = filter === 'all' 
+                    ? CLINIC_CONFIG.services 
+                    : CLINIC_CONFIG.services.filter(s => s.category === filter);
+
+                filtered.forEach(srv => {
+                    const categoryLabel = srv.category === 'estetika' ? 'Estetika' : 'Dental';
+                    const card = document.createElement('article');
+                    card.className = 'bg-cream-50 border border-cream-300 rounded-2xl overflow-hidden flex flex-col sm:flex-row fade-in';
+                    card.innerHTML = `
+                        <div class="sm:w-2/5 aspect-[16/10] sm:aspect-auto bg-cream-200 shrink-0">
+                            <img 
+                                src="${srv.image}" 
+                                alt="${srv.name}" 
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/600x600/EFEAE1/3B4B3D?text=${encodeURIComponent(srv.name)}'"
+                            >
+                        </div>
+                        <div class="p-6 flex flex-col justify-between flex-1">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-sage-600">${categoryLabel}</span>
+                                    <span class="text-xs text-charcoal-500">${srv.duration}</span>
+                                </div>
+                                <h3 class="font-editorial text-2xl font-semibold text-charcoal-900 mb-2">${srv.name}</h3>
+                                <p class="text-xs sm:text-sm text-charcoal-700 leading-relaxed mb-4">
+                                    ${srv.description}
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-cream-200 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="block text-[10px] uppercase tracking-wider text-charcoal-500">Estimasi Biaya</span>
+                                    <span class="text-xs sm:text-sm font-semibold text-charcoal-900">${srv.price}</span>
+                                </div>
+                                <button 
+                                    type="button" 
+                                    data-service="${srv.name} (${categoryLabel})"
+                                    class="select-service-btn px-4 py-2 rounded-lg bg-sage-500 text-white text-xs font-medium hover:bg-sage-600 transition-colors shrink-0"
+                                >
+                                    Konsultasi
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    servicesGrid.appendChild(card);
+                });
+
+                // Event listener tombol "Konsultasi" pada tiap layanan -> langsung pilih layanan & scroll ke form
+                document.querySelectorAll('.select-service-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const chosenService = btn.getAttribute('data-service');
+                        serviceSelect.value = chosenService;
+                        document.getElementById('janji-temu').scrollIntoView({ behavior: 'smooth' });
+                        setTimeout(() => document.getElementById('patient-name').focus(), 500);
+                    });
+                });
+            }
+
+            renderServices('all');
+
+            // Tab Filter Event
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.service-tab').forEach(t => {
+                        t.classList.remove('bg-sage-500', 'text-white');
+                        t.classList.add('text-charcoal-700');
+                    });
+                    tab.classList.add('bg-sage-500', 'text-white');
+                    tab.classList.remove('text-charcoal-700');
+                    renderServices(tab.getAttribute('data-filter'));
+                });
+            });
+
+            // 4. Render Profil Dokter & Tenaga Profesional
+            const doctorsGrid = document.getElementById('doctors-grid');
+            const doctorSelect = document.getElementById('doctor-select');
+
+            CLINIC_CONFIG.doctors.forEach(doc => {
+                // Tambah ke dropdown dokter di form
+                const opt = document.createElement('option');
+                opt.value = `${doc.name} — ${doc.role}`;
+                opt.textContent = doc.name;
+                doctorSelect.appendChild(opt);
+
+                // Render kartu editorial dokter
+                const docCard = document.createElement('article');
+                docCard.className = 'group';
+                docCard.innerHTML = `
+                    <div class="aspect-[4/4.5] rounded-2xl overflow-hidden bg-cream-200 border border-cream-300 mb-5">
+                        <img 
+                            src="${doc.photo}" 
+                            alt="${doc.name}" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/600x700/EFEAE1/3B4B3D?text=Profil+Tenaga+Medis'"
+                        >
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs uppercase tracking-wider text-sage-600 font-semibold">${doc.role}</p>
+                        <h3 class="font-editorial text-2xl font-semibold text-charcoal-900">${doc.name}</h3>
+                        <p class="text-sm text-charcoal-800 font-medium">${doc.specialization}</p>
+                        <div class="pt-3 mt-3 border-t border-cream-300 space-y-1.5 text-xs text-charcoal-600">
+                            <p><strong class="text-charcoal-800">Pendidikan:</strong> ${doc.education}</p>
+                            <p><strong class="text-charcoal-800">Kualifikasi:</strong> ${doc.experience}</p>
+                            <p><strong class="text-charcoal-800">Jadwal Praktik:</strong> ${doc.schedule}</p>
+                        </div>
+                    </div>
+                `;
+                doctorsGrid.appendChild(docCard);
+            });
+
+            // 5. Render Artikel Edukasi & Modal Baca
+            const articlesGrid = document.getElementById('articles-grid');
+            const modal = document.getElementById('article-modal');
+
+            CLINIC_CONFIG.articles.forEach(art => {
+                const card = document.createElement('article');
+                card.className = 'bg-cream-50 border border-cream-300 rounded-2xl overflow-hidden flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="aspect-[16/10] bg-cream-200">
+                            <img 
+                                src="${art.image}" 
+                                alt="${art.title}" 
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/600x400/EFEAE1/3B4B3D?text=Artikel+Edukasi'"
+                            >
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between text-[11px] text-charcoal-500 mb-2">
+                                <span class="font-semibold text-sage-600 uppercase tracking-wider">${art.category}</span>
+                                <span>${art.readTime}</span>
+                            </div>
+                            <h3 class="font-editorial text-xl font-semibold text-charcoal-900 leading-snug mb-2">
+                                ${art.title}
+                            </h3>
+                            <p class="text-xs text-charcoal-600 leading-relaxed">
+                                ${art.excerpt}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button type="button" data-article-id="${art.id}" class="read-article-btn text-xs font-semibold text-sage-700 hover:text-sage-900 inline-flex items-center space-x-1">
+                            <span>Baca Selengkapnya</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+                `;
+                articlesGrid.appendChild(card);
+            });
+
+            document.querySelectorAll('.read-article-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const artId = btn.getAttribute('data-article-id');
+                    const article = CLINIC_CONFIG.articles.find(a => a.id === artId);
+                    if (!article) return;
+
+                    document.getElementById('modal-article-img').src = article.image;
+                    document.getElementById('modal-article-img').alt = article.title;
+                    document.getElementById('modal-article-cat').textContent = article.category;
+                    document.getElementById('modal-article-time').textContent = article.readTime;
+                    document.getElementById('modal-article-title').textContent = article.title;
+                    document.getElementById('modal-article-body').innerHTML = article.content;
+
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            function closeArticleModal() {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('close-modal-btn').addEventListener('click', closeArticleModal);
+            document.getElementById('modal-consult-btn').addEventListener('click', closeArticleModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeArticleModal();
+            });
+
+            // 6. Render FAQ Accordion
+            const faqList = document.getElementById('faq-list');
+            CLINIC_CONFIG.faqs.forEach((faq, idx) => {
+                const item = document.createElement('div');
+                item.className = 'py-5';
+                item.innerHTML = `
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                        <span class="font-editorial text-xl sm:text-2xl font-semibold text-charcoal-900">${faq.question}</span>
+                        <span class="faq-icon w-7 h-7 rounded-full border border-cream-300 flex items-center justify-center text-charcoal-700 shrink-0 transition-transform ${idx === 0 ? 'rotate-45' : ''}">+</span>
+                    </button>
+                    <div class="faq-answer ${idx === 0 ? '' : 'hidden'} pt-3 pr-8 text-sm text-charcoal-700 leading-relaxed">
+                        ${faq.answer}
+                    </div>
+                `;
+                faqList.appendChild(item);
+            });
+
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const answer = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+                    const isOpen = !answer.classList.contains('hidden');
+
+                    answer.classList.toggle('hidden', isOpen);
+                    icon.classList.toggle('rotate-45', !isOpen);
+                    btn.setAttribute('aria-expanded', String(!isOpen));
+                });
+            });
+
+            // 7. Form Buat Janji Temu & Generator Pesan WhatsApp
+            const visitDateInput = document.getElementById('visit-date');
+            // Set tanggal minimum hari ini agar pasien tidak memilih tanggal lampau
+            const todayStr = new Date().toISOString().split('T')[0];
+            visitDateInput.setAttribute('min', todayStr);
+
+            const appointmentForm = document.getElementById('appointment-form');
+            const formError = document.getElementById('form-error');
+            const waResultBox = document.getElementById('wa-result-box');
+            const waPreview = document.getElementById('wa-message-preview');
+            const waDirectLink = document.getElementById('wa-direct-link');
+
+            function formatTanggalIndonesia(dateString) {
+                if (!dateString) return '-';
+                const months = [
+                    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+                ];
+                const [year, month, day] = dateString.split('-');
+                return `${parseInt(day, 10)} ${months[parseInt(month, 10) - 1]} ${year}`;
+            }
+
+            appointmentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('patient-name').value.trim();
+                const wa = document.getElementById('patient-wa').value.trim();
+                const service = document.getElementById('service-select').value;
+                const doctor = document.getElementById('doctor-select').value;
+                const dateVal = document.getElementById('visit-date').value;
+                const timeVal = document.getElementById('visit-time').value;
+                const notes = document.getElementById('patient-notes').value.trim();
+
+                if (!name || !wa || !service || !dateVal || !timeVal) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                const formattedDate = formatTanggalIndonesia(dateVal);
+
+                const messageLines = [
+                    `Halo *AURA ESTETIKA & DENTAL*,`,
+                    `Saya ingin mengajukan permohonan janji temu dengan detail berikut:`,
+                    ``,
+                    `• *Nama Pasien:* ${name}`,
+                    `• *No. WhatsApp:* ${wa}`,
+                    `• *Layanan:* ${service}`,
+                    `• *Pilihan Dokter:* ${doctor}`,
+                    `• *Tanggal Kunjungan:* ${formattedDate}`,
+                    `• *Jam Kunjungan:* ${timeVal}`,
+                    `• *Catatan Tambahan:* ${notes || '-'}`,
+                    ``,
+                    `Mohon informasi ketersediaan dan konfirmasi jadwal dari tim klinik. Terima kasih.`
+                ];
+
+                const finalMessage = messageLines.join('\n');
+                waPreview.textContent = finalMessage;
+
+                const encodedMsg = encodeURIComponent(finalMessage);
+                waDirectLink.href = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodedMsg}`;
+
+                waResultBox.classList.remove('hidden');
+                waResultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // Tombol Salin Pesan WhatsApp (menggunakan execCommand yang kompatibel di iframe)
+            document.getElementById('copy-wa-btn').addEventListener('click', () => {
+                const textToCopy = waPreview.textContent;
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textToCopy;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    const feedback = document.getElementById('copy-feedback');
+                    feedback.classList.remove('hidden');
+                    setTimeout(() => feedback.classList.add('hidden'), 3000);
+                } catch (err) {
+                    console.error('Gagal menyalin teks:', err);
+                }
+                document.body.removeChild(tempTextarea);
+            });
+        });
+    </script>
+</body>
+</html>
